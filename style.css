@@ -1,0 +1,291 @@
+:root {
+    --blue: #2f5d85;
+    --deep: #17314d;
+    --cream: #f1eee6;
+    --green: #19f58c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Archivo', sans-serif;
+    background: #0b1624;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+#book {
+    position: relative;
+    width: min(92vw, 70vh * 0.707 * 1.4);
+    aspect-ratio: 1 / 1.414;
+    container-type: inline-size;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    padding: 6%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    overflow: hidden;
+}
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.blue, statblock {
+    background: linear-gradient(180deg, #2b5a86 0%, #5f86a6 60%, #d9e3e3 100%);
+    color: #fff;
+}
+
+.tag { font-family: 'Bodoni Moda', serif; letter-spacing: 0.15em; font-size: 0.8rem; word-spacing: 1.5em; color: var(--cream);}
+
+.glow { font-family: 'Bodoni Moda', serif; color: var(--green); text-shadow: 0 0 18px rgba(25,245,140,.45); }
+
+.text { font-weight: 300; font-size: 0.8rem; line-height: 1.5; text-align: justify; max-width: 38%; }
+
+.statblock .figure {position: absolute; width: 62%; left: 2%; bottom: 6%;}
+.sheet {
+    position: absolute; right: 5%; bottom: 6%; width: 42%;
+    background: rgba(11, 22, 36, 0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 5%;
+}
+
+.type { font-style: italic; font-size: 0.75rem; letter-spacing: 0.8em; opacity: .85; color: var(--cream);}
+
+/*stats */
+.vitals { display: flex; gap: 1.5rem; margin-bottom: 0.8rem; }
+.vitals dt { font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; opacity: .7; color:#8aeaef; }
+.vitals dd { font-family: 'Bodoni Moda', serif; font-size: 1.3rem; color:#8aeaef;}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; margin-bottom: 1rem; }
+.stat { border: 1px solid rgba(255,255,255,.35); padding: .4rem 0; transition: background .3s, transform .3s; }
+.stat:hover { background: rgba(25,245,140,.15); transform: translateY(-3px); }
+.stat b { display: block; font-size: .65rem; letter-spacing: .15em; }
+.stat span { font-family: 'Bodoni Moda', serif; font-size: 1.2rem; }
+.stat small { display: block; opacity: .7; font-size: .7rem; }
+
+h2 { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: .3rem; }
+.inconclusive { font-family: 'Bodoni Moda', serif; font-style: italic; letter-spacing: .1em; }
+
+
+#nav { position: fixed; bottom: 16px; display: flex; gap: 1rem; align-items: center; color: #fff; }
+#nav button { background: none; border: 1px solid #fff; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+#nav button:hover { background: var(--green); color: #000; border-color: var(--green); }
+
+.abilities { list-style: none; font-size: .7rem; line-height: 1.5; }
+.abilities li { margin-bottom: .6rem; }
+
+.redacted {
+  background: #000;
+  color: transparent;        
+  user-select: none;         
+  cursor: not-allowed;
+  padding: 0 .2em;
+  position: relative;
+}
+
+.redacted.denied { background: #b00020; animation: shake .4s; }
+.redacted.denied::after {
+  content: 'ACCESS DENIED';
+  position: absolute;
+  inset: 0;                 
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: .55rem;
+  letter-spacing: .1em;
+}
+
+.corrupt {
+  color: var(--green);
+  font-family: 'Courier New', monospace;
+  animation: flicker 1.5s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 1; transform: none; }
+  94% { opacity: .4; transform: translateX(-2px) skewX(8deg); }
+  96% { opacity: 1; transform: translateX(2px); }
+  98% { opacity: .6; }
+}
+
+.statblock {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23, 49, 77, 0)    0%,
+      rgba(23, 49, 77, 0.35) 40%,
+      rgba(23, 49, 77, 0.85) 75%,
+      rgba(23, 49, 77, 1)    100%
+    ),
+    url("images/Texturelabs_Sky_170L.jpg") center top / cover no-repeat;
+  background-color: #17314d;    
+}
+
+.cream {
+    background: var(--cream);
+    color: var(--blue);
+}
+.cream > *{position:absolute; }
+.cream svg { fill: var(--blue); }
+
+/*grainy paper texture*/
+.cream::after{
+  content:'';
+  position:absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: .45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23fff' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/*title pg2 */
+.cream .big-title {
+  top:3.5%; left: 0; width: 100%;
+  text-align:center;
+  font-size: 16.5cqw;
+  font-weight: 500;
+  line-height: 1;
+}
+/* stars & decors */
+.star-row { display: flex; gap: .5cqw; }
+.star-row svg { width: 2cqw; height: 2cqw; }
+.star-row.top { left: 4%; top: 3.2%; }
+.star-row.vertical { flex-direction: column; right: 4.2%; top: 84%; }
+.plus { right: 2%; top: 2%; width: 4.5cqw; }
+
+.rule { height: .5cqw; background: var(--blue); }
+.r1 { left: 0;     top: 18.5%; width: 21%; }
+.r2 { left: 0;     top: 20.3%; width: 27.7%; }
+.r3 { left: 32.3%; top: 20.3%; width: 55.7%; }
+.r4 { left: 36.3%; top: 22.5%; width: 26%; }
+.divider-star { left: 26.5%; top: 19.3%; width: 7cqw; }
+
+.star-big {
+  left: 4%; top: 22%; width: 19cqw;
+  filter: drop-shadow(.6cqw .9cqw 1cqw rgba(0,0,0,.3));
+}
+.star-bl-1 { left: .5%;  top: 82.5%; width: 7cqw; }
+.star-bl-2 { left: 5%;   top: 87.5%; width: 9cqw; }
+.star-br   { right: 1.5%; bottom: 1%; width: 9cqw; }
+
+/* Text pg2 */
+.cream .note {
+  font-size: max(1.5cqw, 10px);
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: justify;
+  color: #1c1c1c;
+}
+.note-left  { left: 4.3%; top: 35%;   width: 24%; }
+.note-right { left: 68%;  top: 73.5%; width: 26%; }
+.note strong { font-weight: 700; }
+
+.cream .corrupt { color: inherit; font-family: inherit;}
+
+.flying {
+  left: 34%; top: 19.6%;
+  width: 66%; aspect-ratio: 1074/1030;
+  border-radius: 70%;
+  background: #2f5d85 url('images/fliying.png') center / cover no-repeat;
+}
+
+.ring {
+  left: 1.8%; top: 55.3%;
+  width: 59.7%; aspect-ratio: 1;
+  border: .3cqw solid var(--blue);
+  border-radius: 50%;
+}
+.disc {
+  left: 7.4%; top: 51.8%;
+  width: 55%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#efe9d6 0 55%, #7f9bb8 100%);
+  box-shadow: 0 1.5cqw 3cqw rgba(0,0,0,.3);
+}
+.standing { left: 16.6%; top: 59%; width: 62.8%; }
+
+/* pg3 */
+.bg-blur {
+    position: absolute;
+    inset: -5%;
+    background: url('images/fliying.png') center/cover no-repeat;
+    backdrop-filter: blur(8px);
+    opacity: 0.55;
+    z-index: 0;
+}
+
+.lore.blue > *:not(.bg-blur) { position: relative; z-index: 1; }
+
+.lore.blue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(223, 216, 191, 0.7), transparent 60%);
+  z-index: 0;
+}
+
+.lore.blue > .text.bottom-right {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  max-width: 40%;
+  text-align: right;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+/* ---------- Page 1: text colors ---------- */
+.statblock {
+  color: #f4f8ff;
+}
+
+.statblock .tag,
+.statblock .type,
+.statblock .vitals dt,
+.statblock h2 {
+  color: #dbe8ff;
+  opacity: 1;
+}
+
+.statblock .vitals dd,
+.statblock .stat span,
+.statblock .stat b {
+  color: #ffffff;
+}
+
+.statblock .stat small {
+  color: #c9d8f0;
+  opacity: 1;
+}
+
+.statblock .abilities,
+.statblock .inconclusive {
+  color: #f4f8ff;
+}
+
+/* Subtle glow so text stays readable over the stars */
+.statblock .sheet {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}

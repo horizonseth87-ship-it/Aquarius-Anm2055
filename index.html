@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquarius</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Archivo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star4" viewBox="0 0 100 100">
+    <path d="M50 0 Q54 46 100 50 Q54 54 50 100 Q46 54 0 50 Q46 46 50 0Z"/>
+  </symbol>
+  <symbol id="star8" viewBox="0 0 100 100">
+    <path d="M50 0 Q54 46 100 50 Q54 54 50 100 Q46 54 0 50 Q46 46 50 0Z"/>
+    <path transform="translate(50 50) rotate(45) scale(.8) translate(-50 -50)"
+          d="M50 0 Q54 46 100 50 Q54 54 50 100 Q46 54 0 50 Q46 46 50 0Z"/>
+  </symbol>
+    </svg>
+
+    <main id="book">
+
+        <!--PAGE 1: STATBLOCK-->
+        <section class="page statblock active">
+            <p class="tag">THREAT ANALYSIS - <em>INCONCLUSIVE</em></p>
+            <img class="figure" src="images/Samdoesart-pause_challenge-standing.png" alt="Aquarius standing above a city street unbother by the life of mortals">
+
+            <div class="sheet">
+                <h1 class="glow">AQUARIUS</h1>
+                <p class="type">Angel of none · Alignment unknown</p>
+
+                <d1 class="vitals">
+                    <div><dt>AC</dt><dd>21</dd></div>
+                    <div><dt>Speed</dt><dd>60 ft.</dd></div>
+                </d1>
+                <div id="stats" class="stats"></div>
+                <h2>Abilities</h2>
+                <ul class="abilities">
+                <li>
+                    <span class="redacted">Eyes of the Void</span>:
+                    <span class="redacted">Aquarius can unravel any bound entity within sight.</span>
+                </li>
+                <li>
+                    <span class="corrupt" data-text="Æ0æphÿ Resonance">Æ0æphÿ Resonance</span>:
+                    <span class="corrupt" data-text="Creatures nearby hear a sound that should not exist.">Creatures nearby hear a sound that should not exist.</span>
+                </li>
+                <li>
+                    <span class="redacted">Name withheld</span>:
+                    <span class="corrupt" data-text="Effect unknown. Records damaged.">Effect unknown. Records damaged.</span>
+                </li>
+                <li class="inconclusive">FURTHER ABILITIES: INCONCLUSIVE</li>
+                </ul>
+            </div>
+        </section>
+        <!--PAGE 2: LORE (cream)-->
+        <section class="page lore cream">
+
+            <div class="star-row top" data-count="9"></div>
+            <svg class="plus" viewBox="0 0 100 100"><path d="M44 0h12v44h44v12H56v44H44V56H0V44h44z"/></svg>
+
+            <h1 class="big-title">AQUARIUS</h1>
+              <span class="rule r1"></span>
+             <span class="rule r2"></span>
+             <span class="rule r3"></span>
+             <span class="rule r4"></span>
+             <svg class="divider-star" viewBox="0 0 100 100"><use href="#star4"/></svg>
+             <svg class="star-big" viewBox="0 0 100 100"><use href="#star8"/></svg>
+
+            <p class="note note-left">Upon yee wreched mortals stands a being beyond your comprehension. As the earth shakes beneath you the seas rage to drown you, as the skies are set ablaze and the air turns to fire, there is none to call out to. Your men slaughtered, your women ravaged and your children eaten by those you call your enemies. I ask you to please not look up...</p>
+            
+            <div class="flying"></div>
+
+            <div class="ring"></div>
+            <div class="disc"></div>
+            <img class="standing"src="images/Samdoesart-pause_challenge-standing.png" alt="Aquarius standing above a city street unbother by the life of mortals">
+
+            <p class="note note-right">For above is a fate worse than death. Above you stands a lie that will rend your soul, above stands ruin clothed in hope. I urge you not to reach out to such a cruel rouse. For before stands the unknown which seeks to not know, but I now know its horrid truth. Its truth is the true nature of the cause of our ruin. It is the feed for cruelty, the progenitor of suffering, the antithesis of unity, it is <span class="corrupt" data-text="Æ0æphÿ">Æ0æphÿ</span>. It is for this reason I shall name him <strong>AQUARIUS</strong></p>
+            <svg class="star-bl-1" viewBox="0 0 100 100"><use href="#star4"/></svg>
+            <svg class="star-bl-2" viewBox="0 0 100 100"><use href="#star4"/></svg>
+            <div class="star-row vertical" data-count="9"></div>
+            <svg class="star-br" viewBox="0 0 100 100"><use href="#star4"/></svg>
+        
+        </section>
+
+        <!--PAGE 3: LORE (blue)-->
+        <section class="page lore blue">
+            <div class="bg-blur"></div>
+            <p class="tag">THREAT ANALYSIS - <em>INCONCLUSIVE</em></p>
+            <h2 class="glow">AQUARIUS</h2>
+            <p class="text bottom-right">An Angel of none. Very few records exist that provide information about this being. All that is known at the moment is that the entity known as 'Aquarius' has appeared in major cataclysmic events, bearing witness to the fall of empires and destruction of gods. Yet, it is inconclusive whether he is the cause of such tragedies, the harbinger of ruin or merely a witness of chao.</p>
+        </section>
+
+    </main>
+    <nav id="nav">
+        <button id="prev" aria-label="Previous page">←</button>
+        <span id="indicator">1 /3</span>
+        <button id="next" aria-label="Next page">→</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
