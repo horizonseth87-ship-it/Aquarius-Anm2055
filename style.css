@@ -14,25 +14,20 @@
 body {
     font-family: 'Archivo', sans-serif;
     background: #0b1624;
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
+    padding: 24px 0 90px;
 }
 
 #book {
-    position: relative;
-    width: min(92vw, 70vh * 0.707 * 1.4);
-    aspect-ratio: 1 / 1.414;
+    width: min(92vw, 760px);
+    margin: 0 auto;
     container-type: inline-size;
 }
 
 .page {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    aspect-ratio: 1/1.414;
+    margin-bottom: 24px;
     padding: 6%;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
     overflow: hidden;
 }
 .page.active {
@@ -285,7 +280,69 @@ h2 { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-b
   color: #f4f8ff;
 }
 
-/* Subtle glow so text stays readable over the stars */
+/* Subtle glow */
 .statblock .sheet {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
+
+/* ---------- Page 4: commission form ---------- */
+.commission {
+  aspect-ratio: auto;         
+  background:
+    linear-gradient(180deg, rgba(23,49,77,.85), rgba(23,49,77,1)),
+    url("images/Texturelabs_Sky_170L.jpg") center / cover no-repeat;
+  background-color: #17314d;
+  color: #f4f8ff;
+  padding: 8% 7%;
+}
+
+.commission label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 1rem 0 .35rem;
+}
+
+.commission input[type="text"],
+.commission input[type="email"],
+.commission input[type="number"],
+.commission select,
+.commission textarea {
+  width: 100%;
+  padding: .6rem .75rem;
+  background: rgba(11, 22, 36, .6);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.commission input:focus,
+.commission select:focus,
+.commission textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.commission fieldset {
+  border: 1px dashed rgba(255,255,255,.4);
+  border-radius: 8px;
+  margin-top: 1.2rem;
+  padding: .2rem 1rem 1rem;
+}
+.commission legend { font-size: .75rem; letter-spacing: .15em; color: var(--green); padding: 0 .4rem; }
+
+.commission .checkbox-row { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
+.commission .checkbox-row label { margin: 0; font-weight: 400; }
+
+.commission button[type="submit"] {
+  margin-top: 1.5rem; width: 100%; padding: .8rem;
+  background: var(--green); color: #04210f;
+  border: none; border-radius: 6px;
+  font-weight: 700; font-size: 1rem; cursor: pointer;
+}
+.commission button[type="submit"]:hover { filter: brightness(1.1); }
+
+#comm-error, #comm-result { display: none; margin-top: 1rem; padding: .8rem 1rem; border-radius: 6px; font-size: .9rem; line-height: 1.5; }
+#comm-error  { background: #3a1620; border: 1px solid #d98a8a; color: #ffd6d6; }
+#comm-result { background: rgba(25,245,140,.1); border: 1px solid var(--green); border-left-width: 5px; white-space: pre-line; }
