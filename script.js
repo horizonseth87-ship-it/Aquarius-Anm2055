@@ -99,9 +99,9 @@ commForm.addEventListener('submit', event => {
   // Price: one value (artType), several outcomes, a natural switch
   let basePrice = 0;
   switch (artType) {
-    case 'headshot': basePrice = 1500; break;
-    case 'fullbody': basePrice = 3500; break;
-    case 'sheet':    basePrice = 6000; break;
+    case 'headshot': basePrice = 2500; break;
+    case 'fullbody': basePrice = 5500; break;
+    case 'sheet':    basePrice = 9500; break;
     default:         basePrice = 0;
   }
 
@@ -121,7 +121,7 @@ commForm.addEventListener('submit', event => {
 
   // Total
   let total = basePrice * charCount;
-  if (rushRequest)   total *= 1.5;    
+  if (rushRequest)   total *= 1.35;  // 35% extra for rush
   if (commercialUse) total *= 2;      // double for commercial licence
   total = Math.round(total);
 
