@@ -15,6 +15,31 @@ for (const [name, score] of Object.entries(stats)) {
     </div>`);
 }
 
+// ---- Corrupted text----
+const glyphs = '█▓▒░#@$%&?!<>/\\Æ0æÿ';
+
+document.querySelectorAll('.corrupt').forEach(el => {
+  const original = el.dataset.text;   // the clean text
+
+  setInterval(() => {
+    el.textContent = [...original]
+      .map(ch => {
+        if (ch === ' ') return ch;
+        return Math.random() < 0.10
+          ? glyphs[Math.floor(Math.random() * glyphs.length)]
+          : ch;
+      })
+      .join('');
+  }, 120);
+});
+
+// ---- Redacted text: clicking flashes "ACCESS DENIED" ----
+document.querySelectorAll('.redacted').forEach(el => {
+  el.addEventListener('click', () => {
+    el.classList.add('denied');
+    setTimeout(() => el.classList.remove('denied'), 800);
+  });
+});
 
 const pages = document.querySelectorAll('.page');
 const indicators = document.getElementById('indicators');
@@ -96,7 +121,7 @@ commForm.addEventListener('submit', event => {
   if (isNaN(charCount) || charCount < 1) return showCommError('Please enter at least 1 character.');
   if (description.length < 20)        return showCommError('Please describe your character in a bit more detail (20+ characters).');
 
-  // Price: one value (artType), several outcomes, a natural switch
+  // Price: one value (artType)
   let basePrice = 0;
   switch (artType) {
     case 'headshot': basePrice = 2500; break;
@@ -122,7 +147,7 @@ commForm.addEventListener('submit', event => {
   // Total
   let total = basePrice * charCount;
   if (rushRequest)   total *= 1.35;  // 35% extra for rush
-  if (commercialUse) total *= 2;      // double for commercial licence
+  if (commercialUse) total *= 2;      // double for commercial licence :)
   total = Math.round(total);
 
  

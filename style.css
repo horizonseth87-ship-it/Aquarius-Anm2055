@@ -77,6 +77,7 @@ h2 { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-b
 #nav button { background: none; border: 1px solid #fff; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
 #nav button:hover { background: var(--green); color: #000; border-color: var(--green); }
 
+/* ---------- Page 1: statblock ---------- */
 .abilities { list-style: none; font-size: .7rem; line-height: 1.5; }
 .abilities li { margin-bottom: .6rem; }
 
@@ -100,7 +101,7 @@ h2 { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-b
   font-size: .55rem;
   letter-spacing: .1em;
 }
-
+/*corrupted text effect*/
 .corrupt {
   color: var(--green);
   font-family: 'Courier New', monospace;
